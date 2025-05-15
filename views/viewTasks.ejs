@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tasks</title>
+    <link rel="stylesheet" href="/viewTaskStyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+        <div class="box">
+                
+                <form method="POST" action="http://localhost:8080/" class="addTaskForm">
+                    <input type="text" name="task" placeholder="Enter task">
+                    <button>Add</i></button>
+                </form>
+
+                <% if(result.length>0){ %>
+                        <% for(let tasks of result) { %>
+                            <div class="taskbox">
+                                <div class="check-and-taskBox">
+                                
+
+                                <div class=taskText>
+                                    <% if(tasks.completeTask===1){%>
+                                        <form method="POST" action="/complete/<%=tasks.id%>">
+                                            <button class="finishTask"></button>
+                                        </form>
+                                        <p class="complete taskContent"><%=tasks.task%></p>
+                                        <%} else{%>
+                                            <form method="POST" action="/complete/<%=tasks.id%>">
+                                                <button class="unfinishTask"></button>
+                                            </form>
+                                            <p class="uncomplete taskContent"><%=tasks.task%></p>
+                                        <%}%>
+                                </div>
+
+                                 
+                                </div>
+                                
+                                <div class="del-edit">
+
+                                <form method="GET" action="/<%=tasks.id%>">
+                                    <button type="submit"  class="editBtn"><i class="fa-solid fa-pen fa-xl" style="color: rgb(0, 255, 13);"></i></button>
+                                </form>    
+
+                                <form method="POST" action="/<%=tasks.id%>?_method=DELETE">
+                                    <button type="submit" class="delBtn"><i class="fa-solid fa-trash fa-xl" style="color: red;"></i></button>
+                                </form>
+
+                                </div> 
+
+                            </div>
+                        <% } %> 
+                <% } else {%>
+                    <div class="taskImage">
+                        <img src="/task.png">
+                        <p>No task added yet</p>
+                    </div>
+                <% } %>
+        </div>
+</body>
+</html>

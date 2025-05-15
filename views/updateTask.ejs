@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Task</title>
+    <link rel="stylesheet" href="/updateTaskStyle.css">
+</head>
+<body>
+    <h1>Edit Task</h1>
+    <form method="POST" action="/<%=id%>?_method=PATCH">
+        <textarea cols="40" rows="10" name="taskContent"><%=task%></textarea>
+        <button>Save</button>
+    </form>
+</body>
+</html>
